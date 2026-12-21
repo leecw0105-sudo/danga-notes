@@ -1,0 +1,73 @@
+name: Build site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'build.py'
+      - '.github/workflows/build.yml'
+  workflow_dispatch:
+
+# Pages가 main 루트를 그대로 배포하므로, 생성 파일을 main에 커밋·푸시하려면 쓰기 권한이 필요하다.
+permissions:
+  contents: write
+
+# 동시에 두 빌드가 같은 main에 푸시하지 않도록 한 줄로 세운다.
+concurrency:
+  group: danga-notes-build-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # 무한 루프 방지: 봇이 만든 커밋([skip ci])이나 github-actions[bot]의 커밋에는 반응하지 않는다.
+    if: >-
+      github.actor != 'github-actions[bot]' &&
+      !contains(github.event.head_commit.message || '', '[skip ci]')
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.x'
+
+      - name: Build site (python3 build.py)
+        run: python3 build.py
+
+      - name: Commit and push generated files
+        run: |
+          set -euo pipefail
+          git config user.name "danga-notes-bot"
+          git config user.email "271153594+leecw0105-sudo@users.noreply.github.com"
+
+          # 생성 파일(generated)만 스테이징한다. build.py가 지운 글 폴더 삭제도 포함된다.
+          git add -A -- index.html posts sitemap.xml feed.xml robots.txt disclosure.html 404.html .nojekyll assets
+
+          if git diff --cached --quiet; then
+            echo "No generated changes — nothing to commit."
+            exit 0
+          fi
+
+          echo "Generated changes:"
+          git diff --cached --stat
+
+          git commit -m "chore: rebuild site from src [skip ci]"
+
+          # 빌드 도중 다른 push가 먼저 들어와 거절되면 rebase 후 다시 시도한다.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "Pushed build output to main (attempt ${attempt})."
+              exit 0
+            fi
+            echo "Push rejected (attempt ${attempt}); rebasing on origin/main..."
+            git pull --rebase origin main
+          done
+
+          echo "::error::Failed to push build output to main after 3 attempts."
+          exit 1

@@ -49,8 +49,8 @@ affiliate: false
 검색 키워드: 검색 키워드1, 검색 키워드2
 ```
 
-3. `python3 build.py` 실행 → 루트의 HTML·sitemap·feed가 다시 만들어진다.
-4. `git add -A && git commit -m "post: ..." && git push` → GitHub Pages가 자동 배포.
+3. `src/posts/`·`build.py`·워크플로 파일을 `main`에 커밋·푸시하면 GitHub Actions(`.github/workflows/build.yml`)가 `python3 build.py`를 실행하고 바뀐 생성 파일만 `danga-notes-bot` 이름으로 `main`에 자동 커밋·푸시한다 → GitHub Pages가 자동 배포.
+4. 로컬에서 미리 빌드해 확인하고 싶다면 `python3 build.py` 실행 후 `git add -A && git commit -m "post: ..." && git push`. 빌드가 개인정보·제휴 고지 규칙에 걸리면 Actions 실행이 실패로 멈추고 로그에 이유가 남는다. 봇의 커밋에는 `[skip ci]`가 붙어 자동 빌드가 다시 돌지 않는다.
 
 ## 제휴 CTA 넣는 법
 

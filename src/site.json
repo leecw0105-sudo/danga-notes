@@ -1,0 +1,12 @@
+{
+  "name": "단가장부",
+  "wordmark_sub": "계산 노트",
+  "tagline": "스펙 · 전기세 · 유지비 계산 노트",
+  "description": "사기 전에 확인할 숫자를 정리하는 계산 노트입니다. 공식 등록값과 계산 기준을 함께 적고, 확인되지 않은 값은 ‘미확인’으로 남깁니다.",
+  "base_url": "https://leecw0105-sudo.github.io/danga-notes/",
+  "youtube_url": "https://www.youtube.com/@dangajangbu",
+  "youtube_name": "단가장부",
+  "language": "ko",
+  "locale": "ko_KR",
+  "disclosure_page": "disclosure.html"
+}

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://leecw0105-sudo.github.io/danga-notes/sitemap.xml

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""단가장부 정적 블로그 생성기.
+"""노드(NODE) 정적 블로그 생성기.
 
 src/site.json 과 src/posts/*.md 를 읽어 GitHub Pages 루트에 정적 파일을 만든다.
   python3 build.py                 # site.json 의 base_url 사용
@@ -336,8 +336,10 @@ def slugify_id(text: str) -> str:
 LOGO_SVG = (
     '<svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">'
     '<rect width="32" height="32" rx="7" fill="#161719"/>'
-    '<path d="M8.5 8.2h14.5v3.7H12.7v7.6h10.3v3.7H8.5z" fill="#F4F3EF"/>'
-    '<circle cx="25.2" cy="24.2" r="2.5" fill="#9EB08D"/></svg>'
+    '<path d="M9 22.4 16 9.6l7 12.8" fill="none" stroke="#F4F3EF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<circle cx="16" cy="9.6" r="2.9" fill="#F4F3EF"/>'
+    '<circle cx="9" cy="22.4" r="2.9" fill="#F4F3EF"/>'
+    '<circle cx="23" cy="22.4" r="2.9" fill="#9EB08D"/></svg>'
 )
 
 
@@ -421,7 +423,7 @@ def page_shell(
   <div class="wrap footer-inner">
     <div class="footer-cta">
       <p class="footer-cta-kicker">YouTube · {esc(cfg['youtube_name'])}</p>
-      <p class="footer-cta-text">스펙 · 전기세 · 유지비를 짧은 계산 컷으로 정리합니다.</p>
+      <p class="footer-cta-text">숫자로 읽는 미래의 에너지 — 짧은 계산 컷으로 정리합니다.</p>
       <a class="btn-yt btn-yt-light" href="{cfg['youtube_url']}" target="_blank" rel="noopener">{esc(cfg['youtube_name'])} 채널 보기 <span class="ext" aria-hidden="true">↗</span></a>
     </div>
     <div class="footer-meta">
@@ -534,11 +536,11 @@ def render_post(
 {html_body}
   </div>
 </article>
-<aside class="yt-cta" aria-label="유튜브 단가장부 안내">
+<aside class="yt-cta" aria-label="유튜브 {esc(cfg['youtube_name'])} 안내">
   <div class="yt-cta-copy">
     <p class="yt-cta-kicker">YouTube · {esc(cfg['youtube_name'])}</p>
     <p class="yt-cta-title">계산 과정을 짧은 영상으로 보고 싶다면</p>
-    <p class="yt-cta-sub">스펙 · 전기세 · 유지비를 짧은 계산 컷으로 정리합니다.</p>
+    <p class="yt-cta-sub">숫자로 읽는 미래의 에너지 — 짧은 계산 컷으로 정리합니다.</p>
   </div>
   <a class="btn-yt" href="{cfg['youtube_url']}" target="_blank" rel="noopener">채널 보기 <span class="ext" aria-hidden="true">↗</span></a>
 </aside>
@@ -587,7 +589,7 @@ def render_disclosure(cfg: dict, posts: list[dict]) -> str:
     <h1 class="post-title">대가성 고지 안내</h1>
   </header>
   <div class="post-body">
-    <p>{esc(site)}는 사기 전에 확인할 숫자를 정리하는 계산 노트입니다. 이 사이트에 있는 링크는 아래 기준에 따라 표시합니다.</p>
+    <p>{esc(site)}는 숫자로 미래의 에너지를 읽는 계산 노트입니다. 이 사이트에 있는 링크는 아래 기준에 따라 표시합니다.</p>
     <h2>쿠팡 파트너스</h2>
     <p>쿠팡 상품 링크가 포함된 글에는 “이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.”라는 고지를 해당 글 본문 처음에 표시합니다.</p>
     <h2>직접 판매하는 디지털 상품</h2>
@@ -598,11 +600,11 @@ def render_disclosure(cfg: dict, posts: list[dict]) -> str:
     <p>가격·효율·요금 정보는 각 글에 적어 둔 확인 시점 기준이며, 이후 달라질 수 있습니다. 확인하지 못한 값은 ‘미확인’으로 적습니다.</p>
   </div>
 </article>
-<aside class="yt-cta" aria-label="유튜브 단가장부 안내">
+<aside class="yt-cta" aria-label="유튜브 {esc(cfg['youtube_name'])} 안내">
   <div class="yt-cta-copy">
     <p class="yt-cta-kicker">YouTube · {esc(cfg['youtube_name'])}</p>
     <p class="yt-cta-title">계산 과정을 짧은 영상으로 보고 싶다면</p>
-    <p class="yt-cta-sub">스펙 · 전기세 · 유지비를 짧은 계산 컷으로 정리합니다.</p>
+    <p class="yt-cta-sub">숫자로 읽는 미래의 에너지 — 짧은 계산 컷으로 정리합니다.</p>
   </div>
   <a class="btn-yt" href="{cfg['youtube_url']}" target="_blank" rel="noopener">채널 보기 <span class="ext" aria-hidden="true">↗</span></a>
 </aside>"""

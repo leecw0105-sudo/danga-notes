@@ -34,6 +34,16 @@
 &lt;div class=&quot;post-tags&quot; aria-label=&quot;검색 키워드&quot;&gt;&lt;span class=&quot;post-tags-label&quot;&gt;검색 키워드&lt;/span&gt;&lt;ul&gt;&lt;li&gt;냉장고 전기요금&lt;/li&gt;&lt;li&gt;1등급 냉장고&lt;/li&gt;&lt;li&gt;월간소비전력량&lt;/li&gt;&lt;li&gt;냉장고 총비용&lt;/li&gt;&lt;li&gt;가전 구매 비교&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</content>
   </entry>
   <entry>
+    <title>자동 빌드 점검용 임시 글</title>
+    <link href="https://leecw0105-sudo.github.io/danga-notes/posts/actions-build-check/" rel="alternate" type="text/html"/>
+    <id>https://leecw0105-sudo.github.io/danga-notes/posts/actions-build-check/</id>
+    <published>2026-12-21T09:00:00+09:00</published>
+    <updated>2026-12-21T09:00:00+09:00</updated>
+    <summary type="text">GitHub Actions 자동 빌드가 생성 파일을 커밋하는지 확인하는 임시 글입니다.</summary>
+    <content type="html">&lt;p&gt;GitHub Actions 자동 빌드 점검을 위해 잠시 올린 글입니다. 확인 후 바로 내립니다.&lt;/p&gt;
+&lt;div class=&quot;post-tags&quot; aria-label=&quot;검색 키워드&quot;&gt;&lt;span class=&quot;post-tags-label&quot;&gt;검색 키워드&lt;/span&gt;&lt;ul&gt;&lt;li&gt;임시&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</content>
+  </entry>
+  <entry>
     <title>AI 반복업무 자동화: 문의 답장을 보내기 전에 ‘예외함’부터 만드세요</title>
     <link href="https://leecw0105-sudo.github.io/danga-notes/posts/ai-automation-exception-inbox/" rel="alternate" type="text/html"/>
     <id>https://leecw0105-sudo.github.io/danga-notes/posts/ai-automation-exception-inbox/</id>

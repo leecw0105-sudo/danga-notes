@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="전기요와 히터의 소비전력, 사용 시간, 가동률을 넣으면 월간 전력과 추가 전기요금을 계산합니다.">
+<title>전기요·히터 전기요금 계산기 | 노드</title>
+<style>
+:root{color-scheme:dark;--bg:#101a17;--card:#182822;--text:#f3f7ef;--muted:#bfcec3;--mint:#a9f5bc;--line:#486353;--warn:#ffd1ae}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}main{width:min(66rem,100% - 2rem);margin:auto;padding:2rem 0 4rem}a{color:var(--mint);text-underline-offset:.18em}nav a{font-weight:760;text-decoration:none}header{max-width:41rem;margin:2.3rem 0 1.6rem}small,.muted{color:var(--muted)}h1,h2,p{margin:0 0 .6rem}h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.055em;line-height:1.17}h2{font-size:1.2rem}.eyebrow{color:var(--mint);font-size:.82rem;font-weight:750;letter-spacing:.06em}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:1.35rem;padding:clamp(1rem,3vw,1.7rem)}.fields,.results{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1rem 0}.wide{grid-column:1/-1}label{font-weight:680;display:block}label small{display:block;font-weight:400;font-size:.8rem;margin-top:.2rem}input,button{font:inherit;border-radius:.7rem;min-height:2.8rem}input{width:100%;background:#101b16;color:var(--text);border:1px solid var(--line);padding:.4rem .65rem;margin-top:.3rem}input[aria-invalid=true]{border-color:var(--warn)}:focus-visible{outline:3px solid var(--mint);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:.55rem}button{background:var(--mint);color:#112917;border:1px solid transparent;padding:.46rem .9rem;font-weight:750;cursor:pointer}button.secondary{background:transparent;color:var(--mint);border-color:var(--line)}.figure{border-top:1px solid var(--line);padding-top:.7rem}.figure output{display:block;font-size:clamp(1.2rem,2.4vw,1.85rem);color:var(--mint);font-weight:800;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#error{color:var(--warn);margin-top:.55rem}#error:empty{display:none}#basis{color:var(--muted);font-size:.9rem}#limits{margin:1rem 0}details{margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem}summary{cursor:pointer;font-weight:680}footer{margin-top:1.5rem;font-size:.85rem}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:690px){.layout{grid-template-columns:1fr}header{margin-top:1.7rem}}@media(max-width:340px){.fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="사이트"><a href="../../">노드 | NODE</a></nav>
+<header>
+<p class="eyebrow">미래의 에너지 / 생활 전력</p>
+<h1>전기요·히터<br>전기요금 계산기</h1>
+<p class="muted">고지서 전체가 아니라, 기기 한 대를 더 썼을 때 추가되는 전력과 비용을 계산합니다.</p>
+</header>
+<div class="layout">
+<form class="card" id="calculator" novalidate>
+<h2>기기 사용 조건</h2>
+<div class="fields">
+<label for="watts">소비전력 (W)<input id="watts" name="watts" type="number" inputmode="decimal" min="0" max="10000" step="any" required><small>제품 라벨의 소비전력</small></label>
+<label for="hours">하루 사용 시간 (시간)<input id="hours" name="hours" type="number" inputmode="decimal" min="0" max="24" step="any" required><small>30분은 0.5</small></label>
+<label for="days">월 사용 일수 (일)<input id="days" name="days" type="number" inputmode="numeric" min="0" max="31" step="1" required><small>0~31일</small></label>
+<label for="duty">가동률 (%) <input id="duty" name="duty" type="number" inputmode="decimal" min="0" max="100" step="any"><small>비우면 100% 연속 가동으로 계산</small></label>
+<label class="wide" for="rate">추가 1kWh당 단가 (원)<input id="rate" name="rate" type="number" inputmode="decimal" min="0" max="10000" step="any"><small>모르면 비워 두세요. 전력량만 보여드립니다.</small></label>
+</div>
+<div class="actions"><button type="submit">계산하기</button><button class="secondary" type="button" id="example">예시 넣기</button><button class="secondary" type="reset">초기화</button></div>
+<p id="error" role="alert"></p>
+</form>
+<section class="card" aria-labelledby="result-title">
+<h2 id="result-title">한 달 추가 사용량</h2>
+<div class="results">
+<div class="figure"><span>전력량</span><output id="energy" for="watts hours days duty">—</output></div>
+<div class="figure"><span>추가 비용 추정</span><output id="cost" for="watts hours days duty rate">—</output></div>
+</div>
+<p id="basis">입력 후 계산하면 사용 조건과 적용 단가를 함께 보여드립니다.</p>
+<p id="feedback" class="sr" role="status"></p>
+<p id="limits" class="muted">기본요금과 누진 구간을 자동 계산하지 않습니다. 단가에는 본인이 반영하고 싶은 요금 항목을 포함해 입력하세요.</p>
+<details><summary>계산식과 예시 보기</summary><p>전력량(kWh) = W × 하루 사용 시간 × 사용 일수 × 가동률 ÷ 1,000. 가동률 50%는 식에 0.5로 넣습니다.</p><p>예시: 120 W × 8시간 × 30일 × 50% = 14.4 kWh. 가상의 단가 200원/kWh라면 2,880원입니다.</p><p>전력량은 소수 셋째 자리, 비용은 가장 가까운 원까지 표시합니다. 비용은 반올림 전 전력량으로 계산합니다. 가동률을 모르면 100%부터 계산하고, 같은 시간 동안 소비전력계로 잰 전력량과 비교해 보세요.</p></details>
+</section>
+</div>
+<noscript><p>계산하려면 브라우저에서 자바스크립트를 켜 주세요. 계산식으로도 직접 계산할 수 있습니다.</p></noscript>
+<footer>입력값은 이 페이지에서만 계산하며 저장하거나 전송하지 않습니다. <a href="https://www1.eere.energy.gov/education/pdfs/lesson301.pdf#page=14">전력량 단위 환산 참고</a></footer>
+</main>
+<script>
+(() => {
+ const by = id => document.getElementById(id);
+ const form=by('calculator'), energy=by('energy'), cost=by('cost'), basis=by('basis'), feedback=by('feedback'), error=by('error');
+ const fields=[
+  ['watts','소비전력',10000,true],['hours','하루 사용 시간',24,true],['days','월 사용 일수',31,true],
+  ['duty','가동률',100,false],['rate','단가',10000,false]
+ ];
+ const num=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:3}), plain=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:12});
+ const won=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
+ function clear(text='입력 후 계산하면 사용 조건과 적용 단가를 함께 보여드립니다.') {
+   energy.value='—';cost.value='—';basis.textContent=text;feedback.textContent='';
+ }
+ function clearInvalid() { for(const [id] of fields)by(id).removeAttribute('aria-invalid');error.textContent=''; }
+ function calculate(){
+  clearInvalid();
+  const values={};
+  for(const [id,label,max,required] of fields){
+   const el=by(id), raw=el.value, n=el.valueAsNumber;
+   if(!el.validity.badInput && !raw && !required){values[id]=null;continue;}
+   if(el.validity.badInput || !raw || !Number.isFinite(n) || n<0 || n>max || (id==='days'&&!Number.isInteger(n))){
+    error.textContent=label+' 값을 0~'+num.format(max)+(id==='days'?' 사이의 정수로 입력해 주세요.':' 범위에서 입력해 주세요.');
+    el.setAttribute('aria-invalid','true');clear('입력값을 확인한 뒤 다시 계산해 주세요.');el.focus();return;
+   }
+   values[id]=n;
+  }
+  const {watts,hours,days,duty,rate}=values;
+  const kwh=watts*hours*days*((duty??100)/100)/1000;
+  energy.value=(kwh>0&&kwh<0.0005?'0.001 미만':num.format(kwh))+' kWh';
+  cost.value=rate===null?'금액 미확인':won.format(kwh*rate)+'원';
+  basis.textContent=plain.format(watts)+' W × '+plain.format(hours)+'시간 × '+days+'일 · '+(duty===null?'가동률 100% 가정':'가동률 '+plain.format(duty)+'%')+(rate===null?' · 단가 미입력':' · '+plain.format(rate)+'원/kWh');
+  feedback.textContent=energy.value+', '+cost.value;
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();calculate();});
+ form.addEventListener('input',()=>{clearInvalid();clear('입력이 바뀌었습니다. 다시 계산해 주세요.');});
+ form.addEventListener('reset',()=>{clearInvalid();clear();});
+ by('example').addEventListener('click',()=>{
+  for(const [id,value] of Object.entries({watts:120,hours:8,days:30,duty:50,rate:200}))by(id).value=value;
+  calculate();basis.textContent+=' (가상 단가)';
+ });
+})();
+</script>
+</body>
+</html>

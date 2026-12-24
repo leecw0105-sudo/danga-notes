@@ -454,29 +454,52 @@ def page_shell(
 def render_index(cfg: dict, posts: list[dict]) -> str:
     base = cfg["base_url"]
     site = cfg["name"]
-    cards = []
-    for p in posts:
-        url = f"{base}posts/{p['slug']}/"
-        kws = "".join(f"<li>{esc(k)}</li>" for k in p["keywords"])
-        y, m, d = p["date"].split("-")
-        cards.append(
-            f"""<article class="post-card">
+    hero = f"""<section class="hero">
+  <p class="hero-kicker">{esc(site)} · {esc(cfg['wordmark_sub'])}</p>
+  <h1 class="hero-title">{esc(cfg['tagline'])}</h1>
+  <p class="hero-lead">{esc(cfg['description'])}</p>
+  <a class="btn-yt" href="{cfg['youtube_url']}" target="_blank" rel="noopener">YouTube · {esc(cfg['youtube_name'])} 채널 보기 <span class="ext" aria-hidden="true">↗</span></a>
+</section>"""
+    if posts:
+        cards = []
+        for p in posts:
+            url = f"{base}posts/{p['slug']}/"
+            kws = "".join(f"<li>{esc(k)}</li>" for k in p["keywords"])
+            y, m, d = p["date"].split("-")
+            cards.append(
+                f"""<article class="post-card">
   <p class="post-card-date"><time datetime="{p['date']}">{int(y)}년 {int(m)}월 {int(d)}일</time></p>
   <h2 class="post-card-title"><a href="{url}">{esc(p['title'])}</a></h2>
   <p class="post-card-desc">{esc(p['description'])}</p>
   <ul class="tag-list" aria-label="검색 키워드">{kws}</ul>
   <a class="post-card-more" href="{url}">글 읽기 <span aria-hidden="true">→</span></a>
 </article>"""
-        )
-    body = f"""<section class="hero">
-  <p class="hero-kicker">{esc(site)} · {esc(cfg['wordmark_sub'])}</p>
-  <h1 class="hero-title">{esc(cfg['tagline'])}</h1>
-  <p class="hero-lead">{esc(cfg['description'])}</p>
-  <a class="btn-yt" href="{cfg['youtube_url']}" target="_blank" rel="noopener">YouTube · {esc(cfg['youtube_name'])} 채널 보기 <span class="ext" aria-hidden="true">↗</span></a>
-</section>
+            )
+        body = f"""{hero}
 <section class="post-list" aria-label="글 목록">
   <h2 class="section-title">최근 글</h2>
 {chr(10).join(cards)}
+</section>"""
+    else:
+        # 글이 0편일 때: 빈 "최근 글" 목록 대신 계산기와 상품 모음 두 곳으로 가는 안내 화면.
+        calc_url = f"{base}calculators/electric-blanket-cost/"
+        links_url = f"{base}links/"
+        body = f"""{hero}
+<section class="post-list" aria-label="지금 바로 쓸 수 있는 것">
+  <h2 class="section-title">지금 바로 쓸 수 있는 것</h2>
+  <p class="post-card-desc">새 글을 준비하고 있습니다. 그동안 아래의 계산기와 상품 모음 두 곳을 바로 써 보세요.</p>
+  <article class="post-card">
+    <p class="post-card-date">계산기</p>
+    <h3 class="post-card-title"><a href="{calc_url}">전기요·히터 전기요금 계산기</a></h3>
+    <p class="post-card-desc">기기 한 대를 더 썼을 때 늘어나는 한 달 전력량과 추가 전기요금을 계산합니다.</p>
+    <a class="post-card-more" href="{calc_url}">계산기 열기 <span aria-hidden="true">→</span></a>
+  </article>
+  <article class="post-card">
+    <p class="post-card-date">상품 모음</p>
+    <h3 class="post-card-title"><a href="{links_url}">쿠팡 상품 모음</a></h3>
+    <p class="post-card-desc">노드 NODE 영상에서 다룬 생활용품을 쿠팡에서 다시 찾을 수 있게 모아 둔 페이지입니다.</p>
+    <a class="post-card-more" href="{links_url}">상품 모음 보기 <span aria-hidden="true">→</span></a>
+  </article>
 </section>"""
     ld = json_ld(
         {

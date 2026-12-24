@@ -8,6 +8,7 @@
 <style>
 :root{color-scheme:dark;--bg:#101a17;--card:#182822;--text:#f3f7ef;--muted:#bfcec3;--mint:#a9f5bc;--line:#486353;--warn:#ffd1ae}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}main{width:min(66rem,100% - 2rem);margin:auto;padding:2rem 0 4rem}a{color:var(--mint);text-underline-offset:.18em}nav a{font-weight:760;text-decoration:none}header{max-width:41rem;margin:2.3rem 0 1.6rem}small,.muted{color:var(--muted)}h1,h2,p{margin:0 0 .6rem}h1{font-size:clamp(2rem,5vw,3.4rem);letter-spacing:-.055em;line-height:1.17}h2{font-size:1.2rem}.eyebrow{color:var(--mint);font-size:.82rem;font-weight:750;letter-spacing:.06em}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1rem;align-items:start}.card{background:var(--card);border:1px solid var(--line);border-radius:1.35rem;padding:clamp(1rem,3vw,1.7rem)}.fields,.results{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1rem 0}.wide{grid-column:1/-1}label{font-weight:680;display:block}label small{display:block;font-weight:400;font-size:.8rem;margin-top:.2rem}input,button{font:inherit;border-radius:.7rem;min-height:2.8rem}input{width:100%;background:#101b16;color:var(--text);border:1px solid var(--line);padding:.4rem .65rem;margin-top:.3rem}input[aria-invalid=true]{border-color:var(--warn)}:focus-visible{outline:3px solid var(--mint);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:.55rem}button{background:var(--mint);color:#112917;border:1px solid transparent;padding:.46rem .9rem;font-weight:750;cursor:pointer}button.secondary{background:transparent;color:var(--mint);border-color:var(--line)}.figure{border-top:1px solid var(--line);padding-top:.7rem}.figure output{display:block;font-size:clamp(1.2rem,2.4vw,1.85rem);color:var(--mint);font-weight:800;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}#error{color:var(--warn);margin-top:.55rem}#error:empty{display:none}#basis{color:var(--muted);font-size:.9rem}#limits{margin:1rem 0}details{margin-top:1rem;border-top:1px solid var(--line);padding-top:1rem}summary{cursor:pointer;font-weight:680}footer{margin-top:1.5rem;font-size:.85rem}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:690px){.layout{grid-template-columns:1fr}header{margin-top:1.7rem}}@media(max-width:340px){.fields{grid-template-columns:1fr}}
+#calculator-fields{border:0;padding:0;margin:0;min-inline-size:0}
 </style>
 </head>
 <body>
@@ -20,15 +21,17 @@
 </header>
 <div class="layout">
 <form class="card" id="calculator" novalidate>
-<h2>기기 사용 조건</h2>
+<h2 id="calculator-title">기기 사용 조건</h2>
+<fieldset id="calculator-fields" aria-labelledby="calculator-title" disabled>
 <div class="fields">
-<label for="watts">소비전력 (W)<input id="watts" name="watts" type="number" inputmode="decimal" min="0" max="10000" step="any" required><small>제품 라벨의 소비전력</small></label>
-<label for="hours">하루 사용 시간 (시간)<input id="hours" name="hours" type="number" inputmode="decimal" min="0" max="24" step="any" required><small>30분은 0.5</small></label>
-<label for="days">월 사용 일수 (일)<input id="days" name="days" type="number" inputmode="numeric" min="0" max="31" step="1" required><small>0~31일</small></label>
-<label for="duty">가동률 (%) <input id="duty" name="duty" type="number" inputmode="decimal" min="0" max="100" step="any"><small>비우면 100% 연속 가동으로 계산</small></label>
-<label class="wide" for="rate">추가 1kWh당 단가 (원)<input id="rate" name="rate" type="number" inputmode="decimal" min="0" max="10000" step="any"><small>모르면 비워 두세요. 전력량만 보여드립니다.</small></label>
+<label for="watts">소비전력 (W)<input id="watts" type="number" inputmode="decimal" min="0" max="10000" step="any" required><small>제품 라벨의 소비전력</small></label>
+<label for="hours">하루 사용 시간 (시간)<input id="hours" type="number" inputmode="decimal" min="0" max="24" step="any" required><small>30분은 0.5</small></label>
+<label for="days">월 사용 일수 (일)<input id="days" type="number" inputmode="numeric" min="0" max="31" step="1" required><small>0~31일</small></label>
+<label for="duty">가동률 (%) <input id="duty" type="number" inputmode="decimal" min="0" max="100" step="any"><small>비우면 100% 연속 가동으로 계산</small></label>
+<label class="wide" for="rate">추가 1kWh당 단가 (원)<input id="rate" type="number" inputmode="decimal" min="0" max="10000" step="any"><small>모르면 비워 두세요. 전력량만 보여드립니다.</small></label>
 </div>
 <div class="actions"><button type="submit">계산하기</button><button class="secondary" type="button" id="example">예시 넣기</button><button class="secondary" type="reset">초기화</button></div>
+</fieldset>
 <p id="error" role="alert"></p>
 </form>
 <section class="card" aria-labelledby="result-title">
@@ -86,6 +89,7 @@
   for(const [id,value] of Object.entries({watts:120,hours:8,days:30,duty:50,rate:200}))by(id).value=value;
   calculate();basis.textContent+=' (가상 단가)';
  });
+ by('calculator-fields').disabled=false;
 })();
 </script>
 </body>

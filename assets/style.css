@@ -479,6 +479,12 @@ a:hover {
   text-decoration-color: var(--sage-deep);
 }
 
+.post-body a.btn-cta,
+.post-body a.btn-cta:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
 .post-body blockquote {
   margin: 1.5em 0;
   padding: 14px 17px;

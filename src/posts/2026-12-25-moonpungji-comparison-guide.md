@@ -4,7 +4,8 @@ date: 2026-12-25
 slug: moonpungji-comparison-guide
 description: "문풍지 폼형·P형·문 하단 막이를 어디에 붙여야 하는지, 바람 들어오는 위치·닫힌 간격·부착면을 먼저 확인하는 순서와 유형별 선택 기준을 정리했습니다."
 keywords: ["문풍지 비교", "현관문 외풍", "폼 문풍지", "P형 문풍지", "문 하단 막이"]
-affiliate: false
+affiliate: true
+disclosure: "이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다."
 ---
 
 릴스에서 맨발이 침대 밖 눈밭을 밟는 순간, 가장 먼저 찾을 건 난방 리모컨이 아니라 바람이 들어오는 틈입니다. 문 옆이 새는데 바닥 막이를 붙이거나, 바닥이 새는데 두꺼운 폼을 문틀에 붙이면 문제는 그대로입니다. 제품 이름보다 바람의 위치부터 확인하세요.
@@ -23,7 +24,13 @@ affiliate: false
 | P형 고무 계열 | 닫힐 때 탄성 있는 단면이 문틀에 닿는 자리 | 단면이 눌려도 문이 평소처럼 잠기는지 확인; [한국쓰리엠 P형 예시](https://www.3m.co.kr/3M/ko_KR/p/d/v000478977/) |
 | 문 하단 막이 | 문 아래로만 바람이 들어오는 곳 | 문턱·매트 높이와 문이 지나가는 바닥 전체 확인; [미국 에너지부 산하 연구소 설치 안내](https://basc.pnnl.gov/resource-guides/air-sealing-doors-adjacent-unconditioned-space) |
 
-상품 링크는 준비 중입니다.
+[CTA]
+kicker: 쿠팡 파트너스
+title: 이 글에서 정리한 문풍지, 쿠팡에서 보기
+text: 가격·옵션·재고는 쿠팡에서 확인하는 시점 기준이며 달라질 수 있습니다.
+button: 쿠팡에서 확인
+url: https://link.coupang.com/a/jKlnPQljCT
+[/CTA]
 
 문풍지와 다른 생활용품은 [상품 모음 페이지](/links/)에 모아 둡니다.
 

@@ -648,8 +648,34 @@ def render_disclosure(cfg: dict, posts: list[dict]) -> str:
     )
 
 
+NAVER_DISCLOSURE = "이 포스팅은 네이버 쇼핑 커넥트 활동의 일환으로, 판매 발생 시 수수료를 제공받습니다."
+
+
 def load_links() -> dict:
     return json.loads((SRC / "links.json").read_text("utf-8"))
+
+
+def render_naver_block(naver: dict) -> tuple[str, str, str]:
+    """네이버 크리에이터샵 컬렉션 칸. links.json 의 naver.url 이 비어 있으면 아무것도 넣지 않는다."""
+    url = (naver.get("url") or "").strip()
+    if not url:
+        return "", "", ""
+    if not re.match(r"^https://([a-z0-9-]+\.)*(naver\.com|naver\.me)/\S+$", url):
+        raise ValueError(f"links.json naver.url 은 네이버 https 주소여야 합니다: {url!r}")
+    disclosure = (naver.get("disclosure") or "").strip()
+    if disclosure != NAVER_DISCLOSURE:
+        raise ValueError("links.json naver.disclosure 는 네이버 공식 문구와 글자 그대로 같아야 합니다")
+    card = (
+        '\n<aside class="product-cta" aria-label="제휴·광고 안내">'
+        '<p class="product-cta-kicker">네이버 쇼핑 커넥트 · 상품 모음</p>'
+        f'<p class="product-cta-title">{esc(naver["name"])}</p>'
+        f'<p class="product-cta-text">{esc(naver["summary"])}</p>'
+        f'<a class="btn-cta" href="{esc(url)}" target="_blank" rel="noopener noreferrer nofollow sponsored">'
+        f'{esc(naver.get("button") or "네이버에서 보기")}<span class="ext" aria-hidden="true"> ↗</span></a>'
+        f'<p class="product-cta-disclosure">{esc(disclosure)}</p>'
+        "</aside>"
+    )
+    return f"\n    <p>{esc(disclosure)}</p>", card, "네이버 쇼핑 커넥트 링크와 "
 
 
 def render_links(cfg: dict) -> str:
@@ -682,6 +708,7 @@ def render_links(cfg: dict) -> str:
             f'{guide_html}'
             "</aside>"
         )
+    naver_top, naver_card, naver_note = render_naver_block(data.get("naver") or {})
     body = f"""<p class="back-link"><a href="{base}">← 글 목록</a></p>
 <article class="post">
   <header class="post-header">
@@ -690,12 +717,12 @@ def render_links(cfg: dict) -> str:
   </header>
   <aside class="disclosure" role="note">
     <strong>대가성 고지</strong>
-    <p>{esc(disclosure)}</p>
+    <p>{esc(disclosure)}</p>{naver_top}
   </aside>
   <div class="post-body">
     <p>{esc(data["intro"])}</p>
-    {chr(10).join(cards)}
-    <p>이 페이지의 상품 링크는 쿠팡 파트너스 링크입니다. 고지 기준은 <a href="{base}{cfg['disclosure_page']}">대가성 고지 안내</a>에서 볼 수 있습니다.</p>
+    {chr(10).join(cards)}{naver_card}
+    <p>이 페이지의 상품 링크는 {naver_note}쿠팡 파트너스 링크입니다. 고지 기준은 <a href="{base}{cfg['disclosure_page']}">대가성 고지 안내</a>에서 볼 수 있습니다.</p>
   </div>
 </article>
 <aside class="yt-cta" aria-label="유튜브 {esc(cfg['youtube_name'])} 안내">

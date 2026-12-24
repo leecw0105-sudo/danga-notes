@@ -9,6 +9,25 @@
   <author><name>노드 | NODE</name></author>
   <rights>© 노드 | NODE</rights>
   <entry>
+    <title>개별 스위치 멀티탭이 필요한 집, 통합형이면 충분한 집</title>
+    <link href="https://leecw0105-sudo.github.io/danga-notes/posts/multitap-switch-guide/" rel="alternate" type="text/html"/>
+    <id>https://leecw0105-sudo.github.io/danga-notes/posts/multitap-switch-guide/</id>
+    <published>2026-12-25T09:00:00+09:00</published>
+    <updated>2026-12-25T09:00:00+09:00</updated>
+    <summary type="text">멀티탭을 고를 때 콘센트마다 스위치가 따로 있는 개별형과 한 번에 끄는 통합형 가운데 무엇이 맞는지, 끄는 범위·정격·설치 자리를 먼저 확인하는 순서로 정리했습니다.</summary>
+    <content type="html">&lt;p&gt;책상 조명만 끄려 스위치 하나를 눌렀는데, 옆방에서 &amp;quot;인터넷 끊겼어!&amp;quot;라는 소리가 들립니다. 조명과 공유기가 한꺼번에 꺼진 겁니다. 이럴 때 필요한 건 멀티탭의 구 수를 늘리는 일이 아니라 늘 켜 둘 기기와 같이 꺼도 되는 기기를 나누는 일입니다.&lt;/p&gt;
+&lt;h2 id=&quot;1-스위치-허용-부하-설치-자리부터-봅니다&quot;&gt;1. 스위치, 허용 부하, 설치 자리부터 봅니다&lt;/h2&gt;
+&lt;p&gt;1. &lt;strong&gt;어디까지 꺼지는지:&lt;/strong&gt; 조명·스피커처럼 같이 끄는 기기만 있다면 통합형이 단순합니다. 기기마다 끄는 시간이 다르면 개별형이 편합니다. 공유기처럼 끊기면 안 되는 기기는 실수로 끌 수 있는 자리에서 분리하세요. 2. &lt;strong&gt;정격과 인증:&lt;/strong&gt; 연결할 기기의 라벨에 적힌 소비전력을 더하고, 제품 본체의 정격과 설명서의 사용 한도를 확인하세요. 각 구에 스위치가 있다고 멀티탭 전체의 허용량이 늘지는 않습니다. &lt;a href=&quot;https://www.motir.go.kr/kor/article/ATCL8764a1224/155118958/view?mno=&amp;amp;pageIndex=27&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;국가기술표준원 등 공동 안전주의보&lt;span class=&quot;ext&quot; aria-hidden=&quot;true&quot;&gt; ↗&lt;/span&gt;&lt;/a&gt; · &lt;a href=&quot;https://www.safetykorea.kr/release/itemSearch&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;제품안전정보센터 인증정보 검색&lt;span class=&quot;ext&quot; aria-hidden=&quot;true&quot;&gt; ↗&lt;/span&gt;&lt;/a&gt; 3. &lt;strong&gt;선 길이와 플러그 간격:&lt;/strong&gt; 벽에서 둘 자리까지 실제 길이를 재세요. 큰 어댑터가 옆 구멍이나 스위치를 가리는지도 확인하세요. 선이 가구에 눌리지 않고 손이 닿는 곳이 좋습니다.&lt;/p&gt;
+&lt;h2 id=&quot;2-같은-4구-길이까지-맞춰-비교&quot;&gt;2. 같은 4구, 길이까지 맞춰 비교&lt;/h2&gt;
+&lt;div class=&quot;table-wrap&quot; role=&quot;region&quot; aria-label=&quot;비교표&quot; tabindex=&quot;0&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;방식&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;전원을 끄는 범위&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;어떤 자리인지&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;제품 설명 원문&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;4구 개별형, 1m&lt;/td&gt;&lt;td&gt;콘센트마다 따로 끕니다&lt;/td&gt;&lt;td&gt;조명·스피커의 사용 시간이 다른 책상&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://subony.kr/product/detail.html?cate_no=51&amp;amp;display_group=1&amp;amp;product_no=885&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;써보니 4구 개별형 1m&lt;span class=&quot;ext&quot; aria-hidden=&quot;true&quot;&gt; ↗&lt;/span&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;4구 통합형, 1m&lt;/td&gt;&lt;td&gt;스위치 한 번에 연결 기기를 같이 끕니다&lt;/td&gt;&lt;td&gt;함께 쓰고 함께 끄는 기기를 모은 선반&lt;/td&gt;&lt;td&gt;&lt;a href=&quot;https://subony.kr/product/detail.html?cate_no=51&amp;amp;display_group=1&amp;amp;product_no=881&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;써보니 4구 통합형 1m&lt;span class=&quot;ext&quot; aria-hidden=&quot;true&quot;&gt; ↗&lt;/span&gt;&lt;/a&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
+&lt;p&gt;두 제품은 스위치 방식 비교를 위한 사례입니다. 개별형을 산다고 자동으로 요금이 줄지 않습니다. 기기가 실제로 대기 상태에서 쓰는 전력과 스위치를 꺼 두는 시간이 있어야 차이를 계산할 수 있습니다. 확인되지 않은 절감률과 판매가는 적지 않았습니다.&lt;/p&gt;
+&lt;aside class=&quot;product-cta&quot; aria-label=&quot;제휴·광고 안내&quot;&gt;&lt;p class=&quot;product-cta-kicker&quot;&gt;쿠팡 파트너스&lt;/p&gt;&lt;p class=&quot;product-cta-title&quot;&gt;이 글에서 정리한 개별 스위치 멀티탭, 쿠팡에서 보기&lt;/p&gt;&lt;p class=&quot;product-cta-text&quot;&gt;버튼을 누르면 쿠팡의 &amp;#x27;써보니 개별 스위치 멀티탭 4구 1m&amp;#x27; 검색 결과로 이동합니다. 가격·옵션·재고는 쿠팡에서 확인하는 시점 기준이며 달라질 수 있습니다.&lt;/p&gt;&lt;a class=&quot;btn-cta&quot; href=&quot;https://link.coupang.com/a/jKrVyAvDQO&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer nofollow sponsored&quot;&gt;쿠팡에서 확인&lt;span class=&quot;ext&quot; aria-hidden=&quot;true&quot;&gt; ↗&lt;/span&gt;&lt;/a&gt;&lt;/aside&gt;
+&lt;p&gt;멀티탭과 다른 생활용품은 &lt;a href=&quot;https://leecw0105-sudo.github.io/danga-notes/links/&quot;&gt;상품 모음 페이지&lt;/a&gt;에 모아 둡니다.&lt;/p&gt;
+&lt;h2 id=&quot;3-전기히터를-연결할-용도라면-피하세요&quot;&gt;3. 전기히터를 연결할 용도라면 피하세요&lt;/h2&gt;
+&lt;p&gt;전기히터처럼 전력을 많이 쓰는 기기는 개별형·통합형 모두 비교 대상에서 빼세요. 국가기술표준원 등의 안전주의보는 온열기에 벽면 전용·단독 콘센트를 사용하고 멀티탭끼리 이어 꽂지 말라고 안내합니다. 고용량 문구나 개별 스위치의 개수로 이 원칙을 대신할 수 없습니다.&lt;/p&gt;
+&lt;div class=&quot;post-tags&quot; aria-label=&quot;검색 키워드&quot;&gt;&lt;span class=&quot;post-tags-label&quot;&gt;검색 키워드&lt;/span&gt;&lt;ul&gt;&lt;li&gt;개별 스위치 멀티탭&lt;/li&gt;&lt;li&gt;통합 스위치 멀티탭&lt;/li&gt;&lt;li&gt;멀티탭 4구 비교&lt;/li&gt;&lt;li&gt;멀티탭 정격&lt;/li&gt;&lt;li&gt;온열기 콘센트&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;</content>
+  </entry>
+  <entry>
     <title>문풍지 고르기: 폼형·P형·문 하단 막이, 어디에 붙여야 하나요?</title>
     <link href="https://leecw0105-sudo.github.io/danga-notes/posts/moonpungji-comparison-guide/" rel="alternate" type="text/html"/>
     <id>https://leecw0105-sudo.github.io/danga-notes/posts/moonpungji-comparison-guide/</id>

@@ -152,6 +152,7 @@ def check_post(post: dict) -> list[str]:
 # ---------------------------------------------------------------- markdown
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\((https?://[^)\s]+)\)")
+INTERNAL_LINK_RE = re.compile(r"\[([^\]]+)\]\((/[^)\s]*)\)")
 BOLD_RE = re.compile(r"\*\*(.+?)\*\*")
 BLOCK_START_RE = re.compile(r"^(## |### |> |\||- |\* |검색 키워드:|\[CTA\])")
 
@@ -167,7 +168,12 @@ def inline(text: str, base: str) -> str:
             '<span class="ext" aria-hidden="true"> ↗</span></a>'
         )
 
+    def internal_link(m: re.Match) -> str:
+        label, path = m.group(1), m.group(2)
+        return f'<a href="{base.rstrip("/")}{path}">{label}</a>'
+
     out = LINK_RE.sub(link, out)
+    out = INTERNAL_LINK_RE.sub(internal_link, out)
     out = BOLD_RE.sub(r"<strong>\1</strong>", out)
     return out
 
@@ -409,6 +415,7 @@ def page_shell(
     </a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a class="nav-link" href="{base}">글 목록</a>
+      <a class="nav-link" href="{base}links/">상품 모음</a>
       <a class="nav-yt" href="{cfg['youtube_url']}" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.25 5 12 5 12 5s-6.25 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.76 1.77C5.75 19 12 19 12 19s6.25 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8zM10 15V9l5.2 3z"/></svg>
         <span>YouTube · {esc(cfg['youtube_name'])}</span><span class="ext" aria-hidden="true">↗</span>
@@ -429,6 +436,7 @@ def page_shell(
     <div class="footer-meta">
       <p class="footer-brand">{esc(site)} <span class="footer-sep">·</span> {esc(cfg['tagline'])}</p>
       <nav class="footer-links" aria-label="사이트 정보">
+        <a href="{base}links/">상품 모음</a>
         <a href="{base}feed.xml">RSS</a>
         <a href="{base}sitemap.xml">Sitemap</a>
         <a href="{base}{cfg['disclosure_page']}">대가성 고지 안내</a>
@@ -617,6 +625,73 @@ def render_disclosure(cfg: dict, posts: list[dict]) -> str:
     )
 
 
+def load_links() -> dict:
+    return json.loads((SRC / "links.json").read_text("utf-8"))
+
+
+def render_links(cfg: dict) -> str:
+    """상품 모음(/links/) 페이지. 상단과 상품마다 쿠팡 파트너스 대가성 문구를 넣는다."""
+    base = cfg["base_url"]
+    site = cfg["name"]
+    data = load_links()
+    disclosure = data["disclosure"].strip()
+    if not disclosure:
+        raise ValueError("links.json disclosure 문구가 비어 있습니다")
+    cards = []
+    for p in data["products"]:
+        url = p["url"].strip()
+        if not re.match(r"^https://\S+$", url):
+            raise ValueError(f"links.json 상품 url은 https 주소여야 합니다: {url!r}")
+        guide_html = ""
+        if p.get("guide_slug"):
+            guide_html = (
+                f'<p class="links-guide"><a href="{base}posts/{p["guide_slug"]}/">'
+                f'{esc(p["guide_title"])} <span aria-hidden="true">→</span></a></p>'
+            )
+        cards.append(
+            '<aside class="product-cta" aria-label="제휴·광고 안내">'
+            f'<p class="product-cta-kicker">쿠팡 파트너스 · {esc(p["tag"])}</p>'
+            f'<p class="product-cta-title">{esc(p["name"])}</p>'
+            f'<p class="product-cta-text">{esc(p["summary"])}</p>'
+            f'<a class="btn-cta" href="{esc(url)}" target="_blank" rel="noopener noreferrer nofollow sponsored">'
+            f'{esc(p.get("button") or "쿠팡에서 보기")}<span class="ext" aria-hidden="true"> ↗</span></a>'
+            f'<p class="product-cta-disclosure">{esc(disclosure)}</p>'
+            f'{guide_html}'
+            "</aside>"
+        )
+    body = f"""<p class="back-link"><a href="{base}">← 글 목록</a></p>
+<article class="post">
+  <header class="post-header">
+    <p class="post-date">{esc(data.get("kicker") or "상품 모음")}</p>
+    <h1 class="post-title">{esc(data["title"])}</h1>
+  </header>
+  <aside class="disclosure" role="note">
+    <strong>대가성 고지</strong>
+    <p>{esc(disclosure)}</p>
+  </aside>
+  <div class="post-body">
+    <p>{esc(data["intro"])}</p>
+    {chr(10).join(cards)}
+    <p>이 페이지의 상품 링크는 쿠팡 파트너스 링크입니다. 고지 기준은 <a href="{base}{cfg['disclosure_page']}">대가성 고지 안내</a>에서 볼 수 있습니다.</p>
+  </div>
+</article>
+<aside class="yt-cta" aria-label="유튜브 {esc(cfg['youtube_name'])} 안내">
+  <div class="yt-cta-copy">
+    <p class="yt-cta-kicker">YouTube · {esc(cfg['youtube_name'])}</p>
+    <p class="yt-cta-title">영상에서 다룬 계산과 비교를 글로도 봅니다</p>
+    <p class="yt-cta-sub">숫자로 읽는 미래의 에너지 — 짧은 계산 컷으로 정리합니다.</p>
+  </div>
+  <a class="btn-yt" href="{cfg['youtube_url']}" target="_blank" rel="noopener">채널 보기 <span class="ext" aria-hidden="true">↗</span></a>
+</aside>"""
+    return page_shell(
+        cfg,
+        title=data["title"],
+        description=f"{site} 쿠팡 상품 모음 — 영상에서 다룬 생활용품을 쿠팡에서 다시 찾기.",
+        canonical=f"{base}links/",
+        body=body,
+    )
+
+
 def render_404(cfg: dict) -> str:
     base = cfg["base_url"]
     body = f"""<section class="hero">
@@ -645,6 +720,10 @@ def render_sitemap(cfg: dict, posts: list[dict]) -> str:
             f"  <url><loc>{esc(base)}posts/{p['slug']}/</loc><lastmod>{p['date']}</lastmod>"
             "<changefreq>monthly</changefreq><priority>0.8</priority></url>"
         )
+    urls.append(
+        f"  <url><loc>{esc(base)}links/</loc><lastmod>{latest}</lastmod>"
+        "<changefreq>weekly</changefreq><priority>0.7</priority></url>"
+    )
     urls.append(
         f"  <url><loc>{esc(base)}{cfg['disclosure_page']}</loc><lastmod>{latest}</lastmod>"
         "<changefreq>yearly</changefreq><priority>0.2</priority></url>"
@@ -727,6 +806,10 @@ def main() -> int:
         d = posts_dir / p["slug"]
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(render_post(cfg, p, older, newer), "utf-8")
+
+    links_dir = ROOT / "links"
+    links_dir.mkdir(exist_ok=True)
+    (links_dir / "index.html").write_text(render_links(cfg), "utf-8")
 
     (ROOT / cfg["disclosure_page"]).write_text(render_disclosure(cfg, posts), "utf-8")
     (ROOT / "404.html").write_text(render_404(cfg), "utf-8")

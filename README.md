@@ -11,11 +11,13 @@
 
 ```
 src/site.json                    사이트 이름·주소·유튜브 링크 설정
+src/links.json                   상품 모음(/links/)에 올릴 상품·쿠팡 링크·고지 문구
 src/posts/YYYY-MM-DD-slug.md     글 원본(마크다운 + frontmatter)
 build.py                         정적 HTML·sitemap·feed·robots 생성기
 assets/style.css                 스타일시트
 index.html                       (생성) 글 목록
 posts/<slug>/index.html          (생성) 글 페이지
+links/index.html                 (생성) 쿠팡 상품 모음 페이지
 disclosure.html                  (생성) 대가성 고지 안내
 sitemap.xml, feed.xml, robots.txt (생성)
 .nojekyll                       (생성) Jekyll 처리 없이 정적 파일 그대로 배포
@@ -51,6 +53,25 @@ affiliate: false
 
 3. `src/posts/`·`build.py`·워크플로 파일을 `main`에 커밋·푸시하면 GitHub Actions(`.github/workflows/build.yml`)가 `python3 build.py`를 실행하고 바뀐 생성 파일만 `danga-notes-bot` 이름으로 `main`에 자동 커밋·푸시한다 → GitHub Pages가 자동 배포.
 4. 로컬에서 미리 빌드해 확인하고 싶다면 `python3 build.py` 실행 후 `git add -A && git commit -m "post: ..." && git push`. 빌드가 개인정보·제휴 고지 규칙에 걸리면 Actions 실행이 실패로 멈추고 로그에 이유가 남는다. 봇의 커밋에는 `[skip ci]`가 붙어 자동 빌드가 다시 돌지 않는다.
+
+## 상품 모음(/links/)에 상품 추가하는 법
+
+`src/links.json`의 `products` 배열에 항목을 추가한다. 상단 고지와 상품마다 붙는 쿠팡 파트너스 문구는 `disclosure` 값이다.
+
+```
+{
+  "tag": "문풍지",
+  "name": "상품 이름",
+  "summary": "한두 문장 설명 (가격·두께 수치는 넣지 않는다)",
+  "button": "쿠팡에서 보기",
+  "url": "https://link.coupang.com/a/링크ID",
+  "guide_slug": "연결할 글 slug (없으면 생략)",
+  "guide_title": "연결할 글 제목"
+}
+```
+
+- 상품 링크(`link.coupang.com`)는 상무님이 발급한 단축링크만 넣는다. 품절·링크 교체 때는 이 파일만 고친다.
+- 글 본문에서 상품 모음 페이지로 가는 링크는 `[상품 모음 페이지](/links/)`처럼 쓴다. 빌드가 사이트 주소를 붙여 연결한다.
 
 ## 제휴 CTA 넣는 법
 

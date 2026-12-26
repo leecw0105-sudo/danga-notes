@@ -370,7 +370,7 @@ def page_shell(
 ) -> str:
     base = cfg["base_url"]
     site = cfg["name"]
-    full_title = title if title == site else f"{title} — {site}"
+    full_title = title if title in (site, "살림템 모음") else f"{title} | {site}"
     og_image = f"{base}assets/og.jpg"
     article_meta = ""
     if published:
@@ -393,7 +393,7 @@ def page_shell(
 <meta property="og:image" content="{esc(og_image)}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{esc(site)} — {esc(cfg['tagline'])}">
+<meta property="og:image:alt" content="{esc(site)}, {esc(cfg['tagline'])}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(description)}">
@@ -430,7 +430,7 @@ def page_shell(
   <div class="wrap footer-inner">
     <div class="footer-cta">
       <p class="footer-cta-kicker">YouTube · {esc(cfg['youtube_name'])}</p>
-      <p class="footer-cta-text">숫자로 읽는 미래의 에너지 — 짧은 계산 컷으로 정리합니다.</p>
+      <p class="footer-cta-text">숫자로 읽는 미래의 에너지. 짧은 계산 컷으로 정리합니다.</p>
       <a class="btn-yt btn-yt-light" href="{cfg['youtube_url']}" target="_blank" rel="noopener">{esc(cfg['youtube_name'])} 채널 보기 <span class="ext" aria-hidden="true">↗</span></a>
     </div>
     <div class="footer-meta">
@@ -571,7 +571,7 @@ def render_post(
   <div class="yt-cta-copy">
     <p class="yt-cta-kicker">YouTube · {esc(cfg['youtube_name'])}</p>
     <p class="yt-cta-title">계산 과정을 짧은 영상으로 보고 싶다면</p>
-    <p class="yt-cta-sub">숫자로 읽는 미래의 에너지 — 짧은 계산 컷으로 정리합니다.</p>
+    <p class="yt-cta-sub">숫자로 읽는 미래의 에너지. 짧은 계산 컷으로 정리합니다.</p>
   </div>
   <a class="btn-yt" href="{cfg['youtube_url']}" target="_blank" rel="noopener">채널 보기 <span class="ext" aria-hidden="true">↗</span></a>
 </aside>
@@ -635,14 +635,14 @@ def render_disclosure(cfg: dict, posts: list[dict]) -> str:
   <div class="yt-cta-copy">
     <p class="yt-cta-kicker">YouTube · {esc(cfg['youtube_name'])}</p>
     <p class="yt-cta-title">계산 과정을 짧은 영상으로 보고 싶다면</p>
-    <p class="yt-cta-sub">숫자로 읽는 미래의 에너지 — 짧은 계산 컷으로 정리합니다.</p>
+    <p class="yt-cta-sub">숫자로 읽는 미래의 에너지. 짧은 계산 컷으로 정리합니다.</p>
   </div>
   <a class="btn-yt" href="{cfg['youtube_url']}" target="_blank" rel="noopener">채널 보기 <span class="ext" aria-hidden="true">↗</span></a>
 </aside>"""
     return page_shell(
         cfg,
         title="대가성 고지 안내",
-        description=f"{site}의 대가성 고지 기준 — 쿠팡 파트너스, 직접 판매 디지털 상품, 가격·수치 정보 안내.",
+        description=f"{site}의 대가성 고지 기준: 쿠팡 파트너스, 직접 판매 디지털 상품, 가격·수치 정보 안내.",
         canonical=f"{base}{cfg['disclosure_page']}",
         body=body,
     )
@@ -729,14 +729,14 @@ def render_links(cfg: dict) -> str:
   <div class="yt-cta-copy">
     <p class="yt-cta-kicker">YouTube · {esc(cfg['youtube_name'])}</p>
     <p class="yt-cta-title">영상에서 다룬 계산과 비교를 글로도 봅니다</p>
-    <p class="yt-cta-sub">숫자로 읽는 미래의 에너지 — 짧은 계산 컷으로 정리합니다.</p>
+    <p class="yt-cta-sub">숫자로 읽는 미래의 에너지. 짧은 계산 컷으로 정리합니다.</p>
   </div>
   <a class="btn-yt" href="{cfg['youtube_url']}" target="_blank" rel="noopener">채널 보기 <span class="ext" aria-hidden="true">↗</span></a>
 </aside>"""
     return page_shell(
         cfg,
         title=data["title"],
-        description=f"{site} 쿠팡 상품 모음 — 영상에서 다룬 생활용품을 쿠팡에서 다시 찾기.",
+        description="영상에서 다룬 생활용품을 쿠팡과 네이버에서 다시 찾을 수 있게 모아 두었습니다.",
         canonical=f"{base}links/",
         body=body,
     )
@@ -807,7 +807,7 @@ def render_feed(cfg: dict, posts: list[dict]) -> str:
         )
     return f"""<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="ko">
-  <title>{esc(site)} — {esc(cfg['tagline'])}</title>
+  <title>{esc(site)} | {esc(cfg['tagline'])}</title>
   <subtitle>{esc(cfg['description'])}</subtitle>
   <link href="{esc(base)}feed.xml" rel="self" type="application/atom+xml"/>
   <link href="{esc(base)}" rel="alternate" type="text/html"/>

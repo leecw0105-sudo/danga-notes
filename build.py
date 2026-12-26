@@ -407,6 +407,7 @@ def page_shell(
 </head>
 <body>
 <a class="skip-link" href="#content">본문으로 건너뛰기</a>
+<a class="hub-strip" href="https://leecw0105-sudo.github.io/">모든 이야기와 영상, 한곳에서 보기 <span aria-hidden="true">→</span></a>
 <header class="site-header">
   <div class="wrap header-inner">
     <a class="brand" href="{base}" aria-label="{esc(site)} 홈">

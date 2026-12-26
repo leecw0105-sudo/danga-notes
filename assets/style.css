@@ -137,6 +137,21 @@ a:hover {
   letter-spacing: 0.06em;
 }
 
+.hub-strip {
+  display: block;
+  padding: 11px 16px;
+  background: #0b0d14;
+  color: #f3e2c0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+
+.hub-strip:hover {
+  text-decoration: underline;
+}
+
 .site-nav {
   display: flex;
   align-items: center;

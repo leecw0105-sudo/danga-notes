@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540" role="img" aria-label="스위치가 다섯 개 달린 납작한 흰색 멀티탭 그림">
+<defs>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dcc6"/><stop offset="1" stop-color="#d8c4a4"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#eceae4"/></linearGradient>
+<radialGradient id="h" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#d9d6cd"/><stop offset="1" stop-color="#f3f1ec"/></radialGradient>
+</defs>
+<rect width="720" height="540" fill="url(#w)"/>
+<g stroke="#cdb691" stroke-width="2" opacity=".7"><path d="M0 128H720M0 262H720M0 398H720"/><path d="M190 0V128M520 128V262M250 262V398M600 398V540M90 398V540"/></g>
+<path d="M92 270C20 270 34 402 118 402S196 480 120 540" fill="none" stroke="#b79f79" stroke-width="16" opacity=".35" transform="translate(5 9)"/>
+<path d="M92 270C20 270 34 402 118 402S196 480 120 540" fill="none" stroke="#fdfcf9" stroke-width="14"/>
+<rect x="86" y="196" width="566" height="158" rx="26" fill="#8f7a56" opacity=".3" transform="translate(6 14)"/>
+<rect x="86" y="192" width="566" height="158" rx="26" fill="url(#b)" stroke="#d5d1c6" stroke-width="2"/>
+<g>
+<g id="u"><circle cx="146" cy="252" r="40" fill="url(#h)" stroke="#cfcbc0" stroke-width="2"/><circle cx="132" cy="252" r="6.5" fill="#4a4a48"/><circle cx="160" cy="252" r="6.5" fill="#4a4a48"/><rect x="126" y="306" width="40" height="24" rx="7" fill="#46613c"/><rect x="129" y="309" width="18" height="18" rx="5" fill="#eaf1e3"/></g>
+<use href="#u" x="112"/><use href="#u" x="224"/>
+<g transform="translate(336 0)"><circle cx="146" cy="252" r="40" fill="url(#h)" stroke="#cfcbc0" stroke-width="2"/><circle cx="132" cy="252" r="6.5" fill="#4a4a48"/><circle cx="160" cy="252" r="6.5" fill="#4a4a48"/><rect x="126" y="306" width="40" height="24" rx="7" fill="#b9b5a9"/><rect x="145" y="309" width="18" height="18" rx="5" fill="#f6f4ef"/></g>
+<g transform="translate(448 0)"><circle cx="146" cy="252" r="40" fill="url(#h)" stroke="#cfcbc0" stroke-width="2"/><circle cx="132" cy="252" r="6.5" fill="#4a4a48"/><circle cx="160" cy="252" r="6.5" fill="#4a4a48"/><rect x="126" y="306" width="40" height="24" rx="7" fill="#b9b5a9"/><rect x="145" y="309" width="18" height="18" rx="5" fill="#f6f4ef"/></g>
+</g>
+</svg>

@@ -646,6 +646,70 @@ a:hover {
   line-height: 1.5;
 }
 
+.shop-card {
+  margin: 1.6em 0;
+  overflow: hidden;
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+}
+
+.shop-pic {
+  position: relative;
+  display: block;
+  background: #d8c4a4;
+}
+
+.shop-pic img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.shop-note {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background: rgba(22, 23, 25, 0.72);
+  color: #fff;
+  font-size: 0.74rem;
+  line-height: 1.5;
+}
+
+.shop-copy {
+  padding: 16px 18px 20px;
+}
+
+.post-body .shop-title {
+  margin: 0 0 4px;
+  font-size: 1.22rem;
+  font-weight: 800;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+}
+
+.post-body .shop-title a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.shop-brand {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.78rem;
+}
+
+.shop-card .btn-cta {
+  display: flex;
+  justify-content: center;
+  padding: 13px 16px;
+  font-size: 1rem;
+}
+
 .links-guide {
   margin: 10px 0 0;
   font-size: 0.88rem;

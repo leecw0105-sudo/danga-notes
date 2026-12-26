@@ -715,18 +715,31 @@ def render_links(cfg: dict) -> str:
                 f'<p class="links-guide"><a href="{base}posts/{p["guide_slug"]}/">'
                 f'{esc(p["guide_title"])} <span aria-hidden="true">→</span></a></p>'
             )
+        rel = 'target="_blank" rel="noopener noreferrer nofollow sponsored"'
+        pic = ""
+        if p.get("image"):
+            w, h = p.get("image_size") or [1080, 810]
+            note = f'<span class="shop-note">{esc(p["image_note"])}</span>' if p.get("image_note") else ""
+            pic = (
+                f'<a class="shop-pic" href="{esc(url)}" {rel}>'
+                f'<img src="{base}{esc(p["image"])}" width="{w}" height="{h}" alt="{esc(p.get("image_alt") or p["name"])}">{note}</a>'
+            )
+        brand = f'<span class="shop-brand">{esc(p["brand"])}</span>' if p.get("brand") else ""
         cards.append(
-            '<aside class="product-cta" aria-label="제휴·광고 안내">'
+            '<aside class="shop-card" aria-label="제휴·광고 안내">'
+            f'{pic}<div class="shop-copy">'
             f'<p class="product-cta-kicker">광고 · 쿠팡 파트너스 · {esc(p["tag"])}</p>'
-            f'<p class="product-cta-title">{esc(p["name"])}</p>'
-            f'<p class="product-cta-text">{esc(p["summary"])}</p>'
-            f'<a class="btn-cta" href="{esc(url)}" target="_blank" rel="noopener noreferrer nofollow sponsored">'
-            f'{esc(p.get("button") or "쿠팡에서 보기")}<span class="ext" aria-hidden="true"> ↗</span></a>'
+            f'<p class="shop-title"><a href="{esc(url)}" {rel}>{esc(p["name"])}</a></p>'
+            f'<p class="product-cta-text">{esc(p["summary"])}{brand}</p>'
+            f'<a class="btn-cta" href="{esc(url)}" {rel}>'
+            f'{esc(p.get("button") or "쿠팡에서 값 보기")}<span class="ext" aria-hidden="true"> ↗</span></a>'
             f'{guide_html}'
-            "</aside>"
+            "</div></aside>"
         )
     naver_top, naver_card = render_naver_block(data.get("naver") or {})
-    body = f"""<p class="back-link"><a href="{base}">← 글 목록</a></p>
+    hub = (cfg.get("hub_url") or base).strip()
+    shops = "쿠팡과 네이버에서" if naver_card else "쿠팡에서"
+    body = f"""<p class="back-link"><a href="{hub}">← 첫 페이지로</a></p>
 <article class="post">
   <header class="post-header">
     <p class="post-date">{esc(data.get("kicker") or "상품 모음")}</p>
@@ -740,18 +753,18 @@ def render_links(cfg: dict) -> str:
     {chr(10).join(cards)}{naver_card}
   </div>
 </article>
-<aside class="yt-cta" aria-label="유튜브 {esc(cfg['youtube_name'])} 안내">
+<aside class="yt-cta" aria-label="통합 첫 페이지 안내">
   <div class="yt-cta-copy">
-    <p class="yt-cta-kicker">YouTube · {esc(cfg['youtube_name'])}</p>
-    <p class="yt-cta-title">영상에서 다룬 계산과 비교를 글로도 봅니다</p>
-    <p class="yt-cta-sub">숫자로 읽는 미래의 에너지. 짧은 계산 컷으로 정리합니다.</p>
+    <p class="yt-cta-kicker">오빗웍스</p>
+    <p class="yt-cta-title">오빗웍스의 영상도 한곳에서 보세요</p>
+    <p class="yt-cta-sub">에너지, 유물, 멕시코 이야기, 영화와 음악까지 채널별로 모아 두었습니다.</p>
   </div>
-  <a class="btn-yt" href="{cfg['youtube_url']}" target="_blank" rel="noopener">채널 보기 <span class="ext" aria-hidden="true">↗</span></a>
+  <a class="btn-yt" href="{hub}">영상 보러 가기 <span aria-hidden="true">→</span></a>
 </aside>"""
     return page_shell(
         cfg,
         title=data["title"],
-        description="영상에서 다룬 생활용품을 쿠팡과 네이버에서 다시 찾을 수 있게 모아 두었습니다.",
+        description=f"영상에서 다룬 생활용품을 {shops} 다시 찾을 수 있게 모아 두었습니다.",
         canonical=f"{base}links/",
         body=body,
     )

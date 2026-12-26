@@ -519,8 +519,26 @@ def render_index(cfg: dict, posts: list[dict]) -> str:
         canonical=base,
         body=body,
         og_type="website",
-        extra_head=ld,
+        extra_head=ld + hub_forward(cfg, bool(posts)),
     )
+
+
+def hub_forward(cfg: dict, has_posts: bool) -> str:
+    """인스타 프로필 링크가 이 화면을 가리키는 동안, 손님을 통합 첫 페이지로 바로 보낸다.
+
+    글이 한 편도 없으면 누구든 넘기고, 글이 생긴 뒤에는 인스타에서 온 손님만 넘긴다.
+    주소 끝에 ?stay 를 붙이면 넘기지 않는다(이 화면을 직접 볼 때).
+    """
+    hub = cfg.get("hub_url") or ""
+    if not hub:
+        return ""
+    rule = "true" if not has_posts else "/instagram/i.test(document.referrer+' '+navigator.userAgent)"
+    js = (
+        "<script>(function(){if(/[?&]stay\\b/.test(location.search))return;"
+        f"if({rule})location.replace({json.dumps(hub)}+location.hash);}})();</script>"
+    )
+    plain = "" if has_posts else f'\n<noscript><meta http-equiv="refresh" content="0;url={esc(hub)}"></noscript>'
+    return "\n" + js + plain
 
 
 def render_post(

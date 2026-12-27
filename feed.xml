@@ -5,8 +5,25 @@
   <link href="https://leecw0105-sudo.github.io/danga-notes/feed.xml" rel="self" type="application/atom+xml"/>
   <link href="https://leecw0105-sudo.github.io/danga-notes/" rel="alternate" type="text/html"/>
   <id>https://leecw0105-sudo.github.io/danga-notes/</id>
-  <updated>2026-01-01T09:00:00+09:00</updated>
+  <updated>2026-12-28T09:00:00+09:00</updated>
   <author><name>노드 | NODE</name></author>
   <rights>© 노드 | NODE</rights>
-
+  <entry>
+    <title>창가가 추울 때, 문풍지는 어디에 붙일까요?</title>
+    <link href="https://leecw0105-sudo.github.io/danga-notes/posts/window-draft-seal/" rel="alternate" type="text/html"/>
+    <id>https://leecw0105-sudo.github.io/danga-notes/posts/window-draft-seal/</id>
+    <published>2026-12-28T09:00:00+09:00</published>
+    <updated>2026-12-28T09:00:00+09:00</updated>
+    <summary type="text">창을 잠그고 손등으로 찬바람이 새는 곳을 찾습니다. 옆으로 스치는 면이면 솔형, 닫을 때 눌리는 면이면 고무형. 점토로 틈을 재고 필요한 길이를 계산하는 법까지.</summary>
+    <content type="html">&lt;p&gt;창을 잠그고 손등으로 찬바람이 새는 곳을 찾습니다. 옆으로 스치는 면이면 솔형, 닫을 때 눌리는 면이면 고무형. 점토로 틈을 재고 필요한 길이를 계산하는 법까지.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>가습기 한 달 전기요금, 초음파식과 가열식은 얼마나 다를까요?</title>
+    <link href="https://leecw0105-sudo.github.io/danga-notes/posts/humidifier-electricity-cost/" rel="alternate" type="text/html"/>
+    <id>https://leecw0105-sudo.github.io/danga-notes/posts/humidifier-electricity-cost/</id>
+    <published>2026-12-26T09:00:00+09:00</published>
+    <updated>2026-12-26T09:00:00+09:00</updated>
+    <summary type="text">겨울 주택용 저압 월 300kWh에서 IH-200을 3W로 하루 8시간씩 30일 쓰면 약 260원 더 듭니다. 600mL 물통과 세척·소리도 살펴봅니다. 시험 제품은 가열식 19,580~24,480원, 초음파식 1,290~1,800원 추가 추정. 2025년 1월 요금표, 기후환경 2023년 1월, 연료비 2026년 4분기 기준입니다.</summary>
+    <content type="html">&lt;p&gt;겨울 주택용 저압 월 300kWh에서 IH-200을 3W로 하루 8시간씩 30일 쓰면 약 260원 더 듭니다. 600mL 물통과 세척·소리도 살펴봅니다. 시험 제품은 가열식 19,580~24,480원, 초음파식 1,290~1,800원 추가 추정. 2025년 1월 요금표, 기후환경 2023년 1월, 연료비 2026년 4분기 기준입니다.&lt;/p&gt;</content>
+  </entry>
 </feed>

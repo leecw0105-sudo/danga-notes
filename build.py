@@ -90,7 +90,8 @@ def parse_frontmatter(text: str) -> tuple[dict, str]:
 
 def load_posts() -> list[dict]:
     posts = []
-    for path in sorted(POSTS_SRC.glob("*.md")):
+    # .md 는 마크다운, .page.html 은 계산기·그림이 든 완성된 한 장(그대로 내보낸다).
+    for path in sorted([*POSTS_SRC.glob("*.md"), *POSTS_SRC.glob("*.page.html")]):
         meta, body = parse_frontmatter(path.read_text("utf-8"))
         for need in ("title", "date", "slug", "description"):
             if not meta.get(need):
@@ -106,6 +107,7 @@ def load_posts() -> list[dict]:
         posts.append(
             {
                 "source": path.name,
+                "page": path.name.endswith(".page.html"),
                 "title": meta["title"],
                 "date": meta["date"],
                 "slug": meta["slug"],
@@ -821,7 +823,8 @@ def render_feed(cfg: dict, posts: list[dict]) -> str:
     entries = []
     for p in posts:
         url = f"{base}posts/{p['slug']}/"
-        html_body, _ = render_markdown(p["body"], base)
+        # 한 장짜리 글은 피드에 요약만 싣는다(스크립트와 그림이 깨진다).
+        html_body = f"<p>{esc(p['description'])}</p>" if p["page"] else render_markdown(p["body"], base)[0]
         entries.append(
             f"""  <entry>
     <title>{esc(p['title'])}</title>
@@ -883,7 +886,7 @@ def main() -> int:
         older = posts[idx + 1] if idx + 1 < len(posts) else None
         d = posts_dir / p["slug"]
         d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(render_post(cfg, p, older, newer), "utf-8")
+        (d / "index.html").write_text(p["body"].lstrip().replace("{{BASE}}", base) if p["page"] else render_post(cfg, p, older, newer), "utf-8")
 
     links_dir = ROOT / "links"
     links_dir.mkdir(exist_ok=True)

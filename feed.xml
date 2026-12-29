@@ -9,7 +9,7 @@
   <author><name>노드 | NODE</name></author>
   <rights>© 노드 | NODE</rights>
   <entry>
-    <title>2026~2027 겨울철 난방비 완벽 비교: 도시가스 콘덴싱 보일러 vs 인버터 히트펌프 vs 전기히터, 400kWh 손익분기점 계산</title>
+    <title>2026~2027 겨울철 난방비 비교: 도시가스 콘덴싱 보일러 vs 인버터 히트펌프 vs 전기히터, 400kWh 손익분기점 계산</title>
     <link href="https://leecw0105-sudo.github.io/danga-notes/posts/winter-heating-cost-comparison-2026-2027-gas-heatpump-heater/" rel="alternate" type="text/html"/>
     <id>https://leecw0105-sudo.github.io/danga-notes/posts/winter-heating-cost-comparison-2026-2027-gas-heatpump-heater/</id>
     <published>2026-12-28T09:00:00+09:00</published>
@@ -35,10 +35,10 @@
 &lt;p&gt;평소 월 전기 사용량이 &lt;strong&gt;250kWh(2구간)&lt;/strong&gt;인 일반 가구가 한 달간 난방 열량 &lt;strong&gt;600 kWh(열)&lt;/strong&gt;(하루 20 kWh열 x 30일)을 추가로 공급할 때 발생하는 순수 추가 난방비 비교입니다.&lt;/p&gt;
 &lt;div class=&quot;table-wrap&quot; role=&quot;region&quot; aria-label=&quot;비교표&quot; tabindex=&quot;0&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th scope=&quot;col&quot;&gt;난방 방식&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;추가 에너지 사용량&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;최종 전기 누진 구간&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;월 예상 추가 난방비 (세금·기금 포함)&lt;/th&gt;&lt;th scope=&quot;col&quot;&gt;콘덴싱 보일러 대비 차이&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;콘덴싱 가스보일러 (91%)&lt;/td&gt;&lt;td&gt;가스 약 2,373.6 MJ&lt;/td&gt;&lt;td&gt;변동 없음 (250kWh 유지)&lt;/td&gt;&lt;td&gt;약 58,820원 (기본요금 1,250원 별도)&lt;/td&gt;&lt;td&gt;기준 (0원)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;인버터 히트펌프 (COP 3.0)&lt;/td&gt;&lt;td&gt;전기 200 kWh&lt;/td&gt;&lt;td&gt;450kWh (3구간 진입, 기본요금 +6,424원)&lt;/td&gt;&lt;td&gt;약 63,170원&lt;/td&gt;&lt;td&gt;+4,350원 (200kWh 이하 가구면 약 51,520원으로 유리)&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;전기히터·온풍기 (COP 1.0)&lt;/td&gt;&lt;td&gt;전기 600 kWh&lt;/td&gt;&lt;td&gt;850kWh (3구간 450kWh 적용)&lt;/td&gt;&lt;td&gt;약 208,010원&lt;/td&gt;&lt;td&gt;+149,190원 (약 3.5배)&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
 &lt;blockquote&gt;&lt;p&gt;참고: 위 시뮬레이션은 서울시 주택용 도시가스 단가 및 한국전력 주택용 저압 요금표를 기준으로 산출한 이론 모델이며, 실제 주택 단열 상태, 외기 온도, 보일러 배관 손실, 지역별 가스 단가에 따라 달라질 수 있습니다. 2027년 지자체별 친환경 보일러·히트펌프 교체 보조금 예산 및 확정 지원액은 현재 시점 기준 미확인입니다.&lt;/p&gt;&lt;/blockquote&gt;
-&lt;h2 id=&quot;4-고지서-방어를-위해-바로-연결하기-좋은-실전-절전-카테고리-2가지&quot;&gt;4. 고지서 방어를 위해 바로 연결하기 좋은 실전 절전 카테고리 2가지&lt;/h2&gt;
+&lt;h2 id=&quot;4-고지서-방어를-위해-지금-바로-할-수-있는-두-가지&quot;&gt;4. 고지서 방어를 위해 지금 바로 할 수 있는 두 가지&lt;/h2&gt;
 &lt;p&gt;난방 기기를 당장 바꾸기 어렵더라도, &lt;strong&gt;400kWh 경계선 관리&lt;/strong&gt;와 &lt;strong&gt;실내 열손실 차단&lt;/strong&gt;만 잡아도 체감 난방비를 크게 줄일 수 있습니다.&lt;/p&gt;
-&lt;h3 id=&quot;실시간-소비전력-측정기-앱-연동-스마트플러그-카테고리&quot;&gt;실시간 소비전력 측정기 / 앱 연동 스마트플러그 카테고리&lt;/h3&gt;
-&lt;ul&gt;&lt;li&gt;전기히터, 온풍기, 가열식 가습기, 전기장판처럼 소비전력이 큰 전열기기에 꽂아두면 실시간 와트(W)와 월 누적 kWh를 숫자로 바로 확인할 수 있습니다.&lt;/li&gt;&lt;li&gt;우리 집 월 누적 사용량이 350kWh에 가까워질 때 전열기기 가동을 줄이고 가스보일러로 전환하는 기준점으로 활용하기 좋습니다.&lt;/li&gt;&lt;/ul&gt;
+&lt;h3 id=&quot;전열기기-사용량-안전하게-확인하는-법&quot;&gt;전열기기 사용량, 안전하게 확인하는 법&lt;/h3&gt;
+&lt;ul&gt;&lt;li&gt;이동식 전기히터와 온풍기는 제품 설명서에 따라 &lt;strong&gt;벽 콘센트에 직접&lt;/strong&gt; 꽂습니다. 사용량을 재려고 멀티탭, 연장선, 플러그형 측정기, 스마트플러그를 사이에 끼우지 않습니다. 과열로 불이 날 수 있습니다. (근거: &lt;a href=&quot;https://www.kfpa.or.kr/webzine/202510/disaster8.html&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;한국화재보험협회&lt;span class=&quot;ext&quot; aria-hidden=&quot;true&quot;&gt; ↗&lt;/span&gt;&lt;/a&gt;, &lt;a href=&quot;https://www.usfa.fema.gov/downloads/pdf/publications/portable_heater_fire_safety_flyer.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener noreferrer&quot;&gt;미국 소방청&lt;span class=&quot;ext&quot; aria-hidden=&quot;true&quot;&gt; ↗&lt;/span&gt;&lt;/a&gt;)&lt;/li&gt;&lt;li&gt;사용량은 집 전력계의 사용 전후 차이로 보거나(다른 기기 사용량도 들어 있습니다), 제품에 적힌 소비전력(kW)에 실제로 켜 둔 시간을 곱해 어림합니다.&lt;/li&gt;&lt;li&gt;월 누적 사용량이 350kWh에 가까워지면 전열기기를 줄이고 가스보일러로 돌리는 기준점으로 삼기 좋습니다.&lt;/li&gt;&lt;/ul&gt;
 &lt;h3 id=&quot;창문현관-틈새-방풍-단열-시트-및-문풍지에어캡-카테고리&quot;&gt;창문·현관 틈새 방풍 단열 시트 및 문풍지·에어캡 카테고리&lt;/h3&gt;
 &lt;ul&gt;&lt;li&gt;난방비의 상당 부분은 기기 효율보다 창틀·현관문 틈새로 빠져나가는 열손실에서 발생합니다.&lt;/li&gt;&lt;li&gt;고가 난방기기를 추가 구매하기 전에 창문 단열 시트와 현관 문풍지로 외풍을 먼저 차단하면, 보일러와 인버터 냉난방기의 가동 시간 자체를 줄일 수 있습니다.&lt;/li&gt;&lt;/ul&gt;
 &lt;h2 id=&quot;5-자주-묻는-질문-faq&quot;&gt;5. 자주 묻는 질문 (FAQ)&lt;/h2&gt;
